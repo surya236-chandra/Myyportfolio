@@ -20,7 +20,7 @@ export default function About() {
         viewport={{ once: true }}
         transition={{ delay: 0.2, duration: 0.6 }}
       >
-        MERN Stack Developer & Figma Designer<br/>
+        Full Stack Developer | UI/UX Designer<br/>
         <span className="white-text">transforming ideas into scalable products.</span>
       </motion.h2>
 
@@ -80,15 +80,15 @@ export default function About() {
           {[
             {
               title: "Transforming UI/UX designs into high-performance web apps.",
-              p: "As a MERN Stack Developer and Figma Designer, I specialize in creating intuitive designs and implementing them seamlessly using React, Node.js, Express, and MongoDB to build robust full-stack digital products."
+              p: "As a Full Stack Developer | UI/UX Designer, I specialize in creating intuitive designs and implementing them seamlessly using modern tech stacks to build robust digital products."
             },
             {
               title: "Optimizing performance and engineering scalable solutions.",
               p: "I focus on building applications that not only look great but are architected to scale. From robust backend APIs to lightning-fast frontends, my goal is to deliver exceptional user experiences from end to end."
             },
             {
-              title: "Passionate about end-to-end product delivery.",
-              p: "My expertise spans the entire product lifecycle. I am highly skilled in taking complex requirements, prototyping them beautifully in Figma, and engineering them into fully functional, production-ready MERN stack applications."
+              title: "Passionate about end-to-end product excellence.",
+              p: "My expertise spans the entire product lifecycle. I am highly skilled in taking complex requirements, prototyping them beautifully, and engineering them into fully functional, production-ready applications."
             }
           ].map((block, index) => (
             <motion.div 

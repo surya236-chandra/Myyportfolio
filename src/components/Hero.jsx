@@ -59,7 +59,7 @@ export default function Hero({ onBookClick }) {
         </motion.h1>
 
         <motion.p className="description" variants={itemVariants}>
-          <span className="white-text">Design. Develop. Deliver.</span> “I’m a MERN stack developer and Figma designer focused on building high-performance web apps and transforming UI/UX designs into fully functional, scalable products.”
+          <span className="white-text">Design. Develop. Deliver.</span> “I’m a Full Stack Developer | UI/UX Designer focused on building high-performance web apps and transforming complex ideas into fully functional, scalable products.”
         </motion.p>
 
         <div className="hero-actions">
