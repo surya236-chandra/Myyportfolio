@@ -1,0 +1,150 @@
+.logoloop {
+  position: relative;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.logoloop--horizontal {
+  display: flex;
+}
+
+.logoloop--vertical {
+  display: flex;
+  flex-direction: column;
+}
+
+.logoloop__track {
+  display: flex;
+  will-change: transform;
+}
+
+.logoloop--horizontal .logoloop__track {
+  flex-direction: row;
+}
+
+.logoloop--vertical .logoloop__track {
+  flex-direction: column;
+}
+
+.logoloop__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logoloop--horizontal .logoloop__list {
+  flex-direction: row;
+  padding-right: var(--logoloop-gap, 32px);
+  gap: var(--logoloop-gap, 32px);
+}
+
+.logoloop--vertical .logoloop__list {
+  flex-direction: column;
+  padding-bottom: var(--logoloop-gap, 32px);
+  gap: var(--logoloop-gap, 32px);
+}
+
+.logoloop__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.logoloop__item:hover {
+  opacity: 1;
+  background-color: #fff;
+  border-color: #000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.logoloop__item img,
+.logoloop__item svg {
+  display: block;
+  /* Restore brand colors */
+  filter: none;
+}
+
+.logoloop__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  width: 100%;
+  height: 100%;
+}
+
+.logoloop__node {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #000;
+}
+
+.logoloop--scale-hover .logoloop__item {
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.logoloop--scale-hover .logoloop__item:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.logoloop--fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.logoloop--vertical.logoloop--fade {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.logoloop__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoloop__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: -0.2px;
+}
