@@ -152,9 +152,9 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5, duration: 0.5 }}
                 >
-                  <button className="mm-contact-btn" onClick={toggleMobileMenu}>
+                  <a href="#contact" onClick={toggleMobileMenu} className="mm-contact-btn">
                     Get in touch
-                  </button>
+                  </a>
                 </motion.li>
               </ul>
             </div>
