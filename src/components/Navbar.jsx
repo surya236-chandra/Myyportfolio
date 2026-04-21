@@ -55,7 +55,7 @@ export default function Navbar() {
               <img src="/images/profile.png" alt="Surya Chandra Profile" />
             </motion.div>
             <motion.div layout className="name">
-              Surya
+              Surya Chandra
             </motion.div>
             <AnimatePresence>
               {(isScrolled && !isHovered && !mobileMenuOpen) && (
