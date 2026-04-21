@@ -412,14 +412,32 @@ body {
 
 .about-social { display: flex; gap: 20px; align-items: center; margin-top: 10px; }
 .about-social-icon {
-  display: flex; align-items: center; justify-content: center;
-  width: 48px; height: 48px; border-radius: 12px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 52px; height: 52px; border-radius: 14px;
   background: rgba(0, 0, 0, 0.03); border: 1px solid rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0;
+  overflow: hidden;
 }
 
-.about-social-icon:hover { background: rgba(0, 0, 0, 0.08); border-color: #000; transform: translateY(-3px); }
-.about-social-icon img { width: 24px; height: 24px; object-fit: contain; transition: all 0.3s ease; }
+.about-social-icon:hover { 
+  background: rgba(0, 0, 0, 0.06); 
+  border-color: #000; 
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.about-social-icon img, 
+.about-social-icon svg { 
+  width: 20px; 
+  height: 20px; 
+  object-fit: contain; 
+  display: block;
+  margin: 0 auto;
+  transition: all 0.3s ease; 
+}
 .about-social-icon:hover img { filter: brightness(0); }
 
 .about-divider-col { position: relative; width: 20px; display: flex; justify-content: center; }
@@ -532,8 +550,25 @@ body {
   .skills-inner,
   .about-grid,
   .contact-inner {
-    flex-direction: column;
-    text-align: center;
+    flex-direction: column !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+
+  .hero-content {
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .description {
+    max-width: 500px;
+    margin: 0 auto 30px;
+  }
+
+  .hero-actions {
+    justify-content: center !important;
   }
 
   .skills-left,
@@ -541,6 +576,16 @@ body {
   .contact-left {
     flex: none;
     margin-bottom: 50px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .skills-right,
+  .about-right,
+  .contact-right {
+    width: 100%;
   }
 
   .about-divider-col {
@@ -550,6 +595,44 @@ body {
   .visual-right {
     width: 100%;
     max-width: 400px;
-    margin: 0 auto;
+    margin: 40px auto 0;
+  }
+
+  .about-text-block,
+  .about-text-block h3, 
+  .about-text-block p,
+  .about-signature {
+    text-align: center !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .about-header,
+  .skills-heading-bold,
+  .faq-title,
+  .faq-eyebrow,
+  .contact-left h2 {
+    text-align: center !important;
+    width: 100%;
+  }
+
+  .contact-inner {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .contact-right, 
+  .contact-left {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center !important;
+  }
+
+  .section-divider {
+    margin: 20px 0;
   }
 }

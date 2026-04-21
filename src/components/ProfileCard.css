@@ -130,15 +130,16 @@
   transform-style: preserve-3d;
 }
 
-.pc-avatar-main {
+.pc-profile-img {
   width: 100%;
   height: 300px;
   object-fit: cover;
   border-radius: 12px;
-  /* Restore "Real" colors */
   filter: none;
   margin-bottom: 20px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  display: block;
+  background: rgba(0,0,0,0.02);
   transition: filter 0.4s ease, transform 0.4s ease;
   position: relative;
 }

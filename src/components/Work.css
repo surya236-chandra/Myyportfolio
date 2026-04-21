@@ -295,30 +295,49 @@
 @media (max-width: 768px) {
   .work-head {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center !important;
+    text-align: center !important;
     gap: 16px;
     margin-bottom: 40px;
   }
   .work-subtitle {
-    text-align: left;
+    text-align: center !important;
     max-width: 100%;
+    margin: 0 auto;
   }
   .work-title {
     font-size: 42px;
+    text-align: center !important;
+  }
+  .wb-body {
+    text-align: center !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
   .wb-title {
     font-size: 28px;
+    text-align: center !important;
   }
   .wb-desc {
     font-size: 14px;
     max-width: 100%;
+    text-align: center !important;
+  }
+  .wb-footer {
+    flex-direction: column;
+    align-items: center !important;
+    gap: 20px;
+  }
+  .wb-tech-pills {
+    max-width: 100%;
+    justify-content: center !important;
   }
   .wb-link-btn {
     padding: 12px 20px;
     font-size: 13px;
-  }
-  .wb-tech-pills {
-    max-width: 100%;
+    width: 100%;
+    justify-content: center !important;
   }
 }
 

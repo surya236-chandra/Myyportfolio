@@ -221,13 +221,31 @@
 }
 
 @media (max-width: 768px) {
+  .faq-header {
+    text-align: center !important;
+    margin-bottom: 32px;
+  }
   .faq-title {
     font-size: 32px;
+    text-align: center !important;
   }
   .faq-question {
     padding: 20px 24px;
+    text-align: center !important;
+    justify-content: center !important;
+    gap: 12px;
   }
   .faq-question h3 {
     font-size: 14.5px;
+    padding-right: 0;
+  }
+  .faq-answer-inner {
+    text-align: center !important;
+  }
+  .faq-cta-card {
+    text-align: center !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 }

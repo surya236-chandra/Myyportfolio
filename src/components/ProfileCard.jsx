@@ -314,13 +314,12 @@ const ProfileCardComponent = ({
             <div className="pc-glare" />
             <div className="pc-content pc-avatar-content">
               <img
-                className="avatar pc-avatar-main"
+                className="pc-profile-img pc-avatar-main"
                 src={avatarUrl}
                 alt={`${name || 'User'} avatar`}
                 loading="lazy"
                 onError={e => {
-                  const t = e.target;
-                  t.style.display = 'none';
+                  console.error("Profile Image failed to load:", avatarUrl);
                 }}
               />
               {showUserInfo && (

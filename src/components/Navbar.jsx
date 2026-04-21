@@ -117,8 +117,9 @@ export default function Navbar() {
             aria-expanded={mobileMenuOpen}
           >
             <div className={`nav-hamburger ${mobileMenuOpen ? 'open' : ''}`}>
-              <span />
-              <span />
+              <span></span>
+              <span></span>
+              <span></span>
             </div>
           </button>
         </motion.div>
