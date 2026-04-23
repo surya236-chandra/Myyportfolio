@@ -93,6 +93,14 @@ export default function Contact({ onBookClick }) {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
+                  onClick={() => {
+                    if (window.gtag) {
+                      window.gtag('event', 'social_click', {
+                        'event_category': 'engagement',
+                        'event_label': `Social - ${s.name}`
+                      });
+                    }
+                  }}
                   whileHover={{ x: 6 }}
                 >
                   <span className="contact-social-icon">{s.icon}</span>
@@ -180,6 +188,12 @@ export default function Contact({ onBookClick }) {
                       if (response.ok) {
                         setSent(true);
                         setFormData({ name: '', email: '', message: '' });
+                        if (window.gtag) {
+                          window.gtag('event', 'form_submission', {
+                            'event_category': 'contact',
+                            'event_label': 'Contact Form Success'
+                          });
+                        }
                       }
                     } catch (error) {
                       console.error("Form submission error", error);

@@ -67,7 +67,15 @@ export default function Hero({ onBookClick }) {
             <motion.button 
               className="talk-btn"
               variants={itemVariants}
-              onClick={onBookClick}
+              onClick={() => {
+                onBookClick();
+                if (window.gtag) {
+                  window.gtag('event', 'click_book_call', {
+                    'event_category': 'engagement',
+                    'event_label': 'Hero CTA'
+                  });
+                }
+              }}
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 10 }}
               whileTap={{ scale: 0.95 }}
@@ -85,6 +93,14 @@ export default function Hero({ onBookClick }) {
               download
               className="cv-btn"
               variants={itemVariants}
+              onClick={() => {
+                if (window.gtag) {
+                  window.gtag('event', 'download_cv', {
+                    'event_category': 'engagement',
+                    'event_label': 'Hero CV Button'
+                  });
+                }
+              }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
