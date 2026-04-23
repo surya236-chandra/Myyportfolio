@@ -99,9 +99,9 @@
   position: absolute;
   inset: 0;
   background-image: 
-    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
-  background-size: 20px 20px;
+    linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size: 30px 30px;
 }
 
 .figma-placeholder-content {
@@ -176,22 +176,24 @@
 }
 
 .fp-shape.s1 {
-  width: 120px;
-  height: 120px;
+  width: 140px;
+  height: 140px;
   background: linear-gradient(135deg, #ff7262, #f24e1e);
   left: 20%;
   top: 25%;
-  box-shadow: 0 15px 30px rgba(242, 78, 30, 0.2);
+  opacity: 0.8;
+  box-shadow: 0 15px 40px rgba(242, 78, 30, 0.3);
 }
 
 .fp-shape.s2 {
-  width: 160px;
-  height: 100px;
+  width: 180px;
+  height: 120px;
   background: linear-gradient(135deg, #1abcfe, #0acf83);
   right: 15%;
   bottom: 20%;
+  opacity: 0.8;
   border-radius: 50px;
-  box-shadow: 0 15px 30px rgba(10, 207, 131, 0.2);
+  box-shadow: 0 15px 40px rgba(10, 207, 131, 0.3);
 }
 
 .fp-cursor {
@@ -217,8 +219,8 @@
 .figma-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(5px);
   display: flex;
   flex-direction: column;
   align-items: center;
