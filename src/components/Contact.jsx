@@ -37,13 +37,17 @@ const SOCIAL_LINKS = [
   },
 ];
 
+const WEB3FORMS_ACCESS_KEY = '7f441337-f3b1-439c-9d09-a8eba6fa2972';
+
 export default function Contact({ onBookClick }) {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [sent, setSent] = useState(false);
   const [focused, setFocused] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e) => {
+    if (submitError) setSubmitError('');
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -172,20 +176,37 @@ export default function Contact({ onBookClick }) {
                   onSubmit={async (e) => {
                     e.preventDefault();
                     setIsSubmitting(true);
+                    setSubmitError('');
                     const formDataObj = new FormData(e.target);
                     const data = Object.fromEntries(formDataObj.entries());
+                    const payload = {
+                      access_key: WEB3FORMS_ACCESS_KEY,
+                      subject: 'New Portfolio Message!',
+                      from_name: 'Surya Portfolio Contact',
+                      name: data.name,
+                      email: data.email,
+                      message: data.message,
+                      botcheck: ''
+                    };
                     
                     try {
-                      const response = await fetch("https://formsubmit.co/ajax/suryachandra2362000@gmail.com", {
+                      const controller = new AbortController();
+                      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+                      const response = await fetch("https://api.web3forms.com/submit", {
                         method: "POST",
                         headers: { 
                             'Content-Type': 'application/json',
                             'Accept': 'application/json'
                         },
-                        body: JSON.stringify(data)
+                        body: JSON.stringify(payload),
+                        signal: controller.signal
                       });
+
+                      clearTimeout(timeoutId);
+                      const result = await response.json().catch(() => null);
                       
-                      if (response.ok) {
+                      if (response.ok && result?.success) {
                         setSent(true);
                         setFormData({ name: '', email: '', message: '' });
                         if (window.gtag) {
@@ -194,19 +215,17 @@ export default function Contact({ onBookClick }) {
                             'event_label': 'Contact Form Success'
                           });
                         }
+                      } else {
+                        throw new Error(result?.message || result?.body?.message || 'The message could not be sent.');
                       }
                     } catch (error) {
                       console.error("Form submission error", error);
+                      setSubmitError('Message could not be sent right now. Please email me directly at suryachandra2362000@gmail.com.');
                     } finally {
                       setIsSubmitting(false);
                     }
                   }}
                 >
-                  {/* FormSubmit Configuration */}
-                  <input type="hidden" name="_subject" value="New Portfolio Message!" />
-                  <input type="hidden" name="_template" value="table" />
-                  <input type="hidden" name="_captcha" value="false" />
-
                   <p className="cf-label-top">Send a message</p>
 
                   <div className={`cf-field ${focused === 'name' ? 'cf-focused' : ''}`}>
@@ -269,6 +288,12 @@ export default function Contact({ onBookClick }) {
                       </svg>
                     )}
                   </motion.button>
+                  {submitError && (
+                    <p className="cf-error" role="alert">
+                      {submitError}{' '}
+                      <a href="mailto:suryachandra2362000@gmail.com?subject=Portfolio%20Message">Send email</a>
+                    </p>
+                  )}
                 </form>
               )}
             </div>

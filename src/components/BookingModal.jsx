@@ -8,18 +8,22 @@ const TIME_SLOTS = [
   "06:30 PM", "08:00 PM", "09:30 PM"
 ];
 
+const WEB3FORMS_ACCESS_KEY = '7f441337-f3b1-439c-9d09-a8eba6fa2972';
+
 export default function BookingModal({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
     name: '', email: '', details: '', date: '', time: ''
   });
   const [step, setStep] = useState(1); // 1 = datetime, 2 = details, 3 = success
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   // Reset state when opened
   useEffect(() => {
     if (isOpen) {
       setStep(1);
       setFormData({ name: '', email: '', details: '', date: '', time: '' });
+      setSubmitError('');
       document.body.style.overflow = 'hidden';
       if (window.lenis) window.lenis.stop();
     } else {
@@ -86,32 +90,46 @@ export default function BookingModal({ isOpen, onClose }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitError('');
 
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
       // Build combined payload
       const payload = {
-        _subject: `New Booking: ${formData.name} at ${formData.time} on ${formData.date}`,
-        Name: formData.name,
-        Email: formData.email,
-        Date: formData.date,
-        Time: formData.time,
-        Details: formData.details
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New Booking: ${formData.name} at ${formData.time} on ${formData.date}`,
+        from_name: 'Surya Portfolio Booking',
+        name: formData.name,
+        email: formData.email,
+        date: formData.date,
+        time: formData.time,
+        details: formData.details,
+        botcheck: ''
       };
 
-      const response = await fetch("https://formsubmit.co/ajax/suryachandra2362000@gmail.com", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { 
             'Content-Type': 'application/json',
             'Accept': 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
+
+      clearTimeout(timeoutId);
+      const result = await response.json().catch(() => null);
       
-      if (response.ok) {
+      if (response.ok && result?.success) {
         setStep(3);
+      } else {
+        throw new Error(result?.message || result?.body?.message || 'The booking request could not be sent.');
       }
     } catch (error) {
       console.error("Booking error", error);
+      setSubmitError('Booking could not be sent right now. Please email me directly at suryachandra2362000@gmail.com.');
     } finally {
       setIsSubmitting(false);
     }
@@ -225,6 +243,12 @@ export default function BookingModal({ isOpen, onClose }) {
                       {isSubmitting ? "Confirming..." : "Confirm Booking"}
                     </button>
                   </div>
+                  {submitError && (
+                    <p className="bm-error" role="alert">
+                      {submitError}{' '}
+                      <a href="mailto:suryachandra2362000@gmail.com?subject=Discovery%20Call%20Booking">Send email</a>
+                    </p>
+                  )}
                 </motion.form>
               )}
 
